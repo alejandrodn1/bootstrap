@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A la deriva - La última corriente</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/chota@latest">
+
+    <style>
+        /*tpfinalparte3*/
+
+        body {
+            background-color: #101b17;
+            color: #eee8d8;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /*portada*/
+
+        header {
+            background-image: linear-gradient(rgba(10, 20, 15, 0.45), rgba(10, 20, 15, 0.75)), url("img/fondo-portada.jpg");
+            background-size: cover;
+            background-position: center;
+            min-height: 370px;
+            color: #f5e8cf;
+            padding: 80px 20px;
+            text-align: center;
+            border: 2px solid #647b55;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        header h1 {
+            color: #f2b66d;
+            font-size: 3.5em;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            text-shadow: 2px 3px 8px #000000;
+        }
+
+        header p {
+            color: #f5e8cf;
+            font-size: 1.3em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 6px #000000;
+        }
+
+        header h4 {
+            color: #e9c78d;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        /*navgacion*/
+
+        nav {
+            background-color: #263d32;
+            padding: 12px;
+            margin-top: 18px;
+            border: 1px solid #526b54;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav li {
+            display: inline-block;
+            margin: 8px 15px;
+        }
+
+        nav a {
+            color: #f5e8cf;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f2b66d;
+            text-decoration: none;
+        }
+
+        /*secciones*/
+
+        section {
+            background-color: #1c3027;
+            border: 1px solid #526b54;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        h2 {
+            color: #f2b66d;
+            border-bottom: 2px solid #647b55;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        h3, h4 {
+            color: #d9c49b;
+        }
+
+        p {
+            line-height: 1.8;
+        }
+
+        /*imagenes*/
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .tarjeta article {
+            background-color: #293e33;
+            color: #f1eadb;
+            height: 100%;
+            border: 1px solid #526b54;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .tarjeta article:hover {
+            border-color: #d99a50;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        /*imagenes del juego*/
+
+        .imagen-proyecto {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+
+        /*fotos de nosotros*/
+
+        .foto-integrante {
+            width: 115px;
+            height: 115px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            margin: auto;
+            border: 3px solid #d9a35d;
+        }
+
+        /*integrantes de costado*/
+
+        #equipo .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        #equipo .grid > div {
+            width: 100%;
+        }
+
+        #equipo article {
+            text-align: center;
+        }
+
+        /*boton*/
+
+        .boton-juego {
+            display: block;
+            background-color: #b96f35;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 18px;
+            border: 2px solid #e4b66e;
+            border-radius: 10px;
+            margin: 25px auto;
+            max-width: 450px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .boton-juego:hover {
+            background-color: #d18442;
+            color: #ffffff;
+            transform: scale(1.03);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /*pie pagina*/
+
+        footer {
+            background-color: #263d32;
+            color: #d8cfbd;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px solid #526b54;
+            border-radius: 10px;
+        }
+
+        /*tamaño a celu*/
+
+        @media (max-width: 600px) {
+
+            main {
+                padding: 10px;
+            }
+
+            header {
+                min-height: 280px;
+                padding: 40px 12px;
+            }
+
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            nav li {
+                display: block;
+                margin: 12px;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            #equipo .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .imagen-proyecto {
+                height: 350px;
+            }
+
+            .boton-juego {
+                font-size: 1em;
+            }
+        }
+
+    </style>
+</head>
+
+<body id="top">
+    <main class="responsive">
+
+        <header>
+            <h4>Una aventura gráfica</h4>
+            <h1>A la deriva, el juego</h1>
+            <p>La última corriente</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#top">Inicio</a></li>
+                <li><a href="#proyecto">El proyecto</a></li>
+                <li><a href="#equipo">Integrantes</a></li>
+                <li><a href="#juego">Jugar</a></li>
+            </ul>
+        </nav>
+
+        <section id="proyecto" class="tarjeta">
+
+            <h2>Sobre el proyecto</h2>
+
+            <h3>Temática</h3>
+
+            <p>Elegimos que el juego se desarrolle cuando nuestro protagonista, "Paulino", se encuentra en el río Paraná, ya que dentro del cuento seleccionado es, para nosotros, la parte más divertida y dinámica en la que podíamos enfocarnos para el juego. La temática del juego/aventura gráfica se caracteriza principalmente por una gran cantidad de elementos selváticos, acompañados de un alto contraste de saturación en sus colores.</p>
+
+            <p>Esto se debe a que, en el final original del cuento, Paulino termina muriendo. Por este motivo, quisimos transmitir una estética más "viva" mediante esta paleta cromática, acompañándola con los dos finales alternativos creados por nosotros, en los cuales Paulino logra sobrevivir.</p>
+
+            <h3>Proceso de creación</h3>
+
+            <p>Comenzando por la primera parte del TP Final, creamos dos finales alternativos en los que Paulino logra sobrevivir a su travesía por el río, ya que a ambos nos había dejado un sabor amargo el final original del cuento.</p>
+
+            <p>En cuanto al desarrollo del juego, pensamos en tomar como punto de partida el momento en que Paulino comienza su viaje en canoa por el río, tratando de convertir la experiencia en algo simple y dinámico. La idea fue navegar por el río evitando obstáculos que normalmente imaginamos que podemos encontrar en él, principalmente troncos.</p>
+
+            <p>Añadimos el movimiento en cuatro direcciones y la generación aleatoria de troncos, con una velocidad elevada para aumentar la dificultad. Luego incorporamos los elementos de pantalla y los sprites del protagonista, hasta conseguir el resultado que esperábamos: un juego simple, pero entretenido.</p>
+
+            <h3>Imágenes del proyecto</h3>
+
+            <div class="grid">
+
+                <div class="s12 m4">
+                    <article class="no-padding border round">
+                        <img src="img/portada.png" alt="Pantalla de inicio del juego" class="responsive imagen-proyecto">
+                        <div class="padding">
+                            <h4>Pantalla de inicio</h4>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="s12 m4">
+                    <article class="no-padding border round">
+                        <img src="img/final-alternativo.jpg" alt="Escena del final alternativo de la primera parte del TP" class="responsive imagen-proyecto">
+                        <div class="padding">
+                            <h4>Final alternativo</h4>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="s12 m4">
+                    <article class="no-padding border round">
+                        <img src="img/paulino-rio.jpg" alt="Paulino navegando en canoa por el río" class="responsive imagen-proyecto">
+                        <div class="padding">
+                            <h4>Paulino en el río</h4>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="equipo" class="tarjeta">
+
+            <h2>Integrantes del equipo</h2>
+
+            <p>Integrantes:</p>
+
+            <div class="grid">
+
+                <div class="s12 m6">
+                    <article class="no-padding border round">
+                        <div class="padding center-align">
+                            <img src="img/alejandro.jpeg" alt="Foto de Alejandro Del Nogal" class="foto-integrante">
+                            <h3>Alejandro Del Nogal</h3>
+                            <p>Legajo: 125564/4</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="s12 m6">
+                    <article class="no-padding border round">
+                        <div class="padding center-align">
+                            <img src="img/elias.jpeg" alt="Foto de Elias Dana" class="foto-integrante">
+                            <h3>Elias Dana</h3>
+                            <p>Legajo: 125563/3</p>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="juego" class="tarjeta">
+
+            <h2>Jugá la aventura</h2>
+
+            <p></p>
+
+            <div class="padding center-align">
+                <button class="responsive boton-juego" data-sketch="tpfinalparte2/index.html">COMENZAR AVENTURA</button>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Programación para medios interactivos orientada a las tecnologías web, 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/gh/entorno3/sketch-dialog@1.0.1/sketch-dialog.js"></script>
+
+</body>
+</html>
